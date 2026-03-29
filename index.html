@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | MDCAT JUNOON BATCH 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            /* Premium Dot Grid Pattern */
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Glassmorphism & Animated Border */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15), inset 0 0 0 1px rgba(255,255,255,0.5);
+        }
+
+        .card-container {
+            position: relative;
+            padding: 1.5px;
+            border-radius: 3.6rem;
+            background: linear-gradient(var(--angle), #2563eb, #9333ea, #3b82f6, #2563eb);
+            animation: rotate-gradient 8s linear infinite;
+        }
+
+        @property --angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        @keyframes rotate-gradient {
+            to { --angle: 360deg; }
+        }
+
+        /* Background Energy Blobs */
+        .blob {
+            position: fixed;
+            background: linear-gradient(180deg, rgba(37, 99, 235, 0.25) 0%, rgba(147, 51, 234, 0.2) 100%);
+            filter: blur(90px);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes float-hero {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        .animate-hero { animation: float-hero 10s ease-in-out infinite; }
+
+        /* Text Effects */
+        @keyframes clipReveal {
+            from { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); transform: translateY(30px); opacity: 0; }
+            to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translateY(0); opacity: 1; }
+        }
+
+        .reveal-text { animation: clipReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        
+        /* Form Field Stagger */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .form-reveal { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .f-delay-1 { animation-delay: 0.5s; }
+        .f-delay-2 { animation-delay: 0.6s; }
+        .f-delay-3 { animation-delay: 0.7s; }
+        .f-delay-4 { animation-delay: 0.8s; }
+
+        @keyframes textGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6, #9333ea, #1e3a8a);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGradient 6s linear infinite;
+        }
+
+        /* Button Light Sweep */
+        .btn-sweep {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-sweep::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: sweep 4s infinite;
+            pointer-events: none;
+        }
+        @keyframes sweep {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* Particles */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Nav Header Blur */
+        .nav-glass {
+            background: rgba(248, 250, 252, 0.7);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.8);
+        }
+
+        /* Digital Ticket Modal */
+        .ticket-cutout {
+            position: relative;
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+        }
+        .ticket-cutout::before, .ticket-cutout::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            background: rgba(15, 23, 42, 0.8); /* Matches modal bg overlay */
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        .ticket-cutout::before { left: -14px; box-shadow: inset -2px 0 0 #cbd5e1; }
+        .ticket-cutout::after { right: -14px; box-shadow: inset 2px 0 0 #cbd5e1; }
+
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <canvas id="particles"></canvas>
+
+    <!-- Background Blobs -->
+    <div class="blob w-[400px] h-[400px] md:w-[800px] md:h-[800px] top-[-10%] left-[-10%] opacity-70 animate-hero"></div>
+    <div class="blob w-[300px] h-[300px] md:w-[700px] md:h-[700px] bottom-[-10%] right-[-10%] opacity-70 animate-hero" style="animation-delay: -5s;"></div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 nav-glass transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 md:py-5 flex justify-between items-center max-w-6xl">
+            <div class="text-xl md:text-2xl font-black text-blue-700 tracking-tighter flex items-center gap-3 group cursor-pointer">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-[14px] flex items-center justify-center text-white text-sm shadow-lg shadow-blue-500/30 group-hover:rotate-12 transition-transform duration-500">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="group-hover:tracking-widest transition-all duration-500 bg-clip-text">EXAMIFY.PK</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em]">
+                <a href="#" class="hover:text-blue-600 transition-colors">Program Details</a>
+                <a href="#" class="hover:text-blue-600 transition-colors">Success Stories</a>
+                <a href="#" class="btn-sweep bg-slate-900 text-white px-8 py-3.5 rounded-full hover:bg-blue-600 transition-colors shadow-lg hover:shadow-blue-500/30">Portal Login</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="md:hidden flex flex-col gap-1.5 items-end justify-center w-8 h-8 cursor-pointer group">
+                <div class="w-6 h-0.5 bg-slate-800 rounded-full group-hover:w-4 transition-all duration-300"></div>
+                <div class="w-4 h-0.5 bg-slate-800 rounded-full group-hover:w-6 transition-all duration-300"></div>
+                <div class="w-6 h-0.5 bg-slate-800 rounded-full group-hover:w-3 transition-all duration-300"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-6 py-10 md:py-20 flex flex-col lg:flex-row items-center gap-16 lg:gap-20 max-w-6xl relative z-10">
+        
+        <!-- Left Column: Content -->
+        <div class="w-full lg:w-1/2 text-center lg:text-left">
+            <div class="reveal-text flex justify-center lg:justify-start">
+                <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur border border-slate-200 text-slate-600 text-[10px] font-black uppercase tracking-[0.25em] px-4 py-2 rounded-full mb-8 shadow-sm">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    Admissions Live: Phase II • 2026
+                </div>
+            </div>
+            
+            <h1 class="reveal-text delay-1 text-5xl md:text-[5rem] font-black text-slate-900 leading-[1.05] tracking-tighter mb-8 animate-hero drop-shadow-sm">
+                Unlock Your <br>
+                <span class="shimmer-text">Medical Dream</span> <br>
+                Today.
+            </h1>
+            
+            <p class="reveal-text delay-2 text-lg md:text-xl text-slate-600 font-medium mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                Join the most elite MDCAT ecosystem in Pakistan. Experience comprehensive diagnostics, expert mentorship, and the <span class="text-blue-600 font-black tracking-tight italic">"Junoon"</span> to lead the merit list.
+            </p>
+
+            <div class="reveal-text delay-2 flex items-center justify-center lg:justify-start gap-4">
+                <div class="flex -space-x-3">
+                    <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=1" alt="Student">
+                    <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=2" alt="Student">
+                    <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=3" alt="Student">
+                    <div class="w-10 h-10 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500">+2k</div>
+                </div>
+                <p class="text-xs font-bold text-slate-500">Students already enrolled</p>
+            </div>
+        </div>
+
+        <!-- Right Column: Premium Registration Card -->
+        <div class="w-full lg:w-1/2 max-w-[440px] mx-auto reveal-text delay-1 relative">
+            <div id="cardWrapper" class="card-container">
+                <div id="registrationCard" class="glass-card p-8 md:p-10 rounded-[3.5rem] transition-transform duration-300 ease-out">
+                    <div class="relative z-10">
+                        
+                        <div class="flex flex-col items-center text-center mb-8 form-reveal">
+                            <div class="w-16 h-16 rounded-[1.5rem] bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center text-blue-600 border border-white shadow-md mb-4 animate-bounce" style="animation-duration: 3s;">
+                                <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                            </div>
+                            <h2 class="text-3xl font-black text-slate-900 tracking-tighter">Secure Your Spot</h2>
+                            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em] mt-1">Junoon Batch Application</p>
+                        </div>
+
+                        <form id="registrationForm" onsubmit="handleRegistration(event)" class="space-y-4">
+                            
+                            <!-- Name Field -->
+                            <div class="space-y-1.5 group form-reveal f-delay-1 relative">
+                                <label class="block text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-2 transition-colors group-focus-within:text-blue-600">Full Name</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-500 transition-colors">
+                                        <i class="fa-solid fa-user text-sm"></i>
+                                    </div>
+                                    <input type="text" id="regName" required 
+                                           class="w-full pl-11 pr-5 py-4 rounded-2xl bg-white/60 backdrop-blur-sm border-2 border-slate-200/60 focus:border-blue-500 focus:bg-white focus:outline-none font-bold text-slate-800 transition-all placeholder:text-slate-400 shadow-sm" 
+                                           placeholder="Abdullah Khan">
+                                </div>
+                            </div>
+
+                            <!-- Email Field -->
+                            <div class="space-y-1.5 group form-reveal f-delay-2 relative">
+                                <label class="block text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-2 transition-colors group-focus-within:text-blue-600">Email Address</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-500 transition-colors">
+                                        <i class="fa-solid fa-envelope text-sm"></i>
+                                    </div>
+                                    <input type="email" id="regEmail" required 
+                                           class="w-full pl-11 pr-5 py-4 rounded-2xl bg-white/60 backdrop-blur-sm border-2 border-slate-200/60 focus:border-blue-500 focus:bg-white focus:outline-none font-bold text-slate-800 transition-all placeholder:text-slate-400 shadow-sm" 
+                                           placeholder="abdullah@email.com">
+                                </div>
+                            </div>
+
+                            <!-- Grid Fields -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-1.5 group form-reveal f-delay-3 relative">
+                                    <label class="block text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-2 transition-colors group-focus-within:text-blue-600">City</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-500 transition-colors">
+                                            <i class="fa-solid fa-location-dot text-sm"></i>
+                                        </div>
+                                        <input type="text" id="regCity" required 
+                                               class="w-full pl-10 pr-4 py-4 rounded-2xl bg-white/60 backdrop-blur-sm border-2 border-slate-200/60 focus:border-blue-500 focus:bg-white focus:outline-none font-bold text-slate-800 transition-all placeholder:text-slate-400 shadow-sm" 
+                                               placeholder="Lahore">
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-1.5 group form-reveal f-delay-4 relative">
+                                    <label class="block text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-2 transition-colors group-focus-within:text-blue-600">Session</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-500 transition-colors z-10">
+                                            <i class="fa-solid fa-calendar-check text-sm"></i>
+                                        </div>
+                                        <select id="regTarget" class="w-full pl-10 pr-4 py-4 rounded-2xl bg-white/60 backdrop-blur-sm border-2 border-slate-200/60 focus:border-blue-500 focus:bg-white focus:outline-none font-bold text-slate-800 cursor-pointer shadow-sm appearance-none relative z-0">
+                                            <option>MDCAT '26</option>
+                                            <option>Repeaters</option>
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400">
+                                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 form-reveal f-delay-4">
+                                <button type="submit" class="btn-sweep w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black py-5 rounded-2xl shadow-xl shadow-blue-500/30 transition-all duration-300 flex items-center justify-center gap-3 group active:scale-[0.98]">
+                                    <span class="tracking-widest text-sm uppercase">Generate Access Code</span>
+                                    <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform duration-300"></i>
+                                </button>
+                                <p class="text-center text-[10px] font-bold text-slate-400 mt-4 uppercase tracking-[0.2em]">
+                                    <i class="fa-solid fa-lock text-slate-300 mr-1"></i> SSL Secured Registration
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal (Digital Ticket Design) -->
+    <div id="successModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 md:p-6">
+        <div class="rounded-[3rem] shadow-2xl max-w-[400px] w-full text-center scale-95 transition-all duration-500 opacity-0 relative" id="modalContent">
+            
+            <!-- Digital Ticket Card -->
+            <div class="bg-white rounded-[2rem] overflow-hidden">
+                <!-- Top Section -->
+                <div class="bg-gradient-to-br from-blue-600 to-indigo-600 p-8 text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-10 -mt-10 blur-xl"></div>
+                    <div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 border border-white/30">
+                        <i class="fa-solid fa-check text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-black tracking-tighter mb-1">Registration Complete</h3>
+                    <p class="text-blue-100 font-medium text-sm">Welcome to Junoon Batch, <span id="welcomeName" class="font-bold text-white"></span>!</p>
+                </div>
+
+                <!-- Cutout Divider -->
+                <div class="ticket-cutout h-10 w-full relative z-10 -mt-5"></div>
+
+                <!-- Bottom Section (The Key) -->
+                <div class="p-8 pt-4 bg-slate-50">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-3">Your Digital Access Key</p>
+                    <div class="bg-white border-2 border-slate-200 py-4 px-6 rounded-2xl mb-8 shadow-sm">
+                        <p class="text-3xl font-black text-blue-600 tracking-[0.2em] select-all font-mono">JUN-0100</p>
+                    </div>
+
+                    <button id="whatsappBtn" class="w-full bg-[#25D366] text-white font-black py-4 rounded-xl hover:bg-[#1da851] transition-all shadow-lg shadow-[#25D366]/30 mb-4 flex items-center justify-center gap-3 active:scale-95 text-sm tracking-widest">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Send to Admin
+                    </button>
+                    <button onclick="window.location.reload()" class="text-slate-400 font-bold text-[10px] uppercase tracking-widest hover:text-slate-600 transition-colors">Close & Return</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-10 border-t border-slate-200 bg-white/50 backdrop-blur-md relative z-10 text-center mt-auto">
+        <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.5em] mb-2">Paving the way for doctors of tomorrow</p>
+        <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Examify.pk • Pakistan's Premier EdTech</p>
+    </footer>
+
+    <script>
+        const ADMIN_NUMBER = "923108447871";
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+        // Header Blur on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+
+        // 3D Tilt Effect
+        const card = document.getElementById('registrationCard');
+        document.addEventListener('mousemove', (e) => {
+            if (isTouchDevice) return;
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 60; // Softer tilt
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 60;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // Interactive Particles
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        function initParticles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            const count = window.innerWidth < 768 ? 20 : 60;
+            for(let i=0; i<count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    baseX: Math.random() * canvas.width,
+                    baseY: Math.random() * canvas.height,
+                    density: (Math.random() * 20) + 1
+                });
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(59, 130, 246, 0.2)'; // Blue tint
+            
+            particles.forEach(p => {
+                let dx = mouse.x - p.x;
+                let dy = mouse.y - p.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+                let maxDistance = 120;
+
+                if (distance < maxDistance) {
+                    let force = (maxDistance - distance) / maxDistance;
+                    let directionX = (dx / distance) * force * p.density;
+                    let directionY = (dy / distance) * force * p.density;
+                    p.x -= directionX;
+                    p.y -= directionY;
+                } else {
+                    if (p.x !== p.baseX) p.x -= (p.x - p.baseX) / 20;
+                    if (p.y !== p.baseY) p.y -= (p.y - p.baseY) / 20;
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(drawParticles);
+        }
+        
+        initParticles();
+        drawParticles();
+        window.addEventListener('resize', initParticles);
+
+        function handleRegistration(event) {
+            event.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const city = document.getElementById('regCity').value;
+            const target = document.getElementById('regTarget').value;
+            
+            const message = `*NEW JUNOON BATCH REGISTRATION*%0A%0A` +
+                            `*Student Name:* ${name}%0A` +
+                            `*Email:* ${email}%0A` +
+                            `*City:* ${city}%0A` +
+                            `*Target:* ${target}%0A%0A` +
+                            `_Assalam-o-Alaikum Admin, please verify my spot and activate my access code for Junoon Batch._`;
+            
+            const waUrl = `https://wa.me/${ADMIN_NUMBER}?text=${message}`;
+
+            document.getElementById('welcomeName').textContent = name.split(' ')[0]; // Show first name
+            
+            // Trigger Modal
+            const modal = document.getElementById('successModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            
+            // Animate In
+            setTimeout(() => {
+                content.style.opacity = '1';
+                content.style.transform = 'scale(1)';
+            }, 10);
+
+            document.getElementById('whatsappBtn').onclick = () => {
+                window.open(waUrl, '_blank');
+            };
+            
+            if (!isTouchDevice) {
+                setTimeout(() => window.open(waUrl, '_blank'), 500); // Slight delay for UX
+            }
+        }
+    </script>
+</body>
+</html>
